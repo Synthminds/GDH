@@ -2,6 +2,15 @@
 
 Format: one section for each release, newest first. A catalog-only change is a patch. A new skill or a new capability word is a minor change. A change to the kernel or to the registry schema is a major change.
 
+## 1.0.2 (2026-12-02)
+
+Added:
+- Tool entry and card `forever-components`: animated single-file web components over a remote MCP server. Free components are MIT; Pro pack components may not be shared on their own. Code copies use a daily quota and are gated. DOCUMENTED.
+- Tool entry and card `yum`: a search engine over screens from shipped websites and apps. Reference only: its screens belong to third parties and are never stored or shipped. DOCUMENTED; the publisher marked its MCP server not open yet.
+
+Fixed:
+- `kit/kit.json` version now matches the changelog. Release 1.0.1 did not raise it.
+
 ## 1.0.1 (2026-12-02)
 
 Changed:
