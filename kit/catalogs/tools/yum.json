@@ -1,0 +1,29 @@
+{
+  "id": "yum",
+  "name": "yum",
+  "what": "Search engine over screenshots and motion clips of shipped websites and apps, each with its palette, type and layout notes. Reference only: the screens belong to third parties.",
+  "kind": "connector",
+  "capabilities": [
+    "moodboard",
+    "reverse-engineer"
+  ],
+  "disciplines": [
+    "moodboard",
+    "reference",
+    "website",
+    "app"
+  ],
+  "install": "claude mcp add --transport http --scope user yum https://yum.design/mcp, then sign in through the browser from /mcp. No key or header.",
+  "auth": "oauth",
+  "spendsCredits": true,
+  "exposes": false,
+  "readOnly": true,
+  "toolPrefix": "the yum server's calls (search_screens, get_screen)",
+  "firstCall": "none known. The server's tool list was not read; the publisher names search_screens, get_screen, more_like_this, list_collections and get_collection.",
+  "fallback": "none",
+  "card": "references/tools/yum.md",
+  "source": "https://yum.design",
+  "verifiedAt": "2026-12-02",
+  "evidence": "DOCUMENTED",
+  "evidenceNote": "Read on 2026-12-02 from the publisher's home, connect and copyright pages. The connect page said the MCP server was not open yet. No tools/list and no call ran. Tool names come from the publisher's setup prompt."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "forever-components",
+  "name": "Forever Components",
+  "what": "Library of animated single-file web components (pricing tables, loaders, heroes) behind a remote MCP server. Search and detail calls are free; code copies count against a daily quota.",
+  "kind": "connector",
+  "capabilities": [
+    "ui-components",
+    "motion",
+    "asset-library"
+  ],
+  "disciplines": [
+    "website",
+    "app",
+    "dashboard",
+    "ui-motion",
+    "assets"
+  ],
+  "install": "Add a custom connector named Forever with the address https://forevercomponents.com/mcp/connect and no key; sign in and choose Allow. Key route: https://forevercomponents.com/mcp with an Authorization Bearer header from the account page.",
+  "auth": "oauth",
+  "spendsCredits": true,
+  "exposes": false,
+  "readOnly": false,
+  "toolPrefix": "the Forever connector's calls (search_components, get_component_code)",
+  "firstCall": "none (no init call). Call list_categories before a filtered search_components, and get_license before the first copy.",
+  "fallback": "21st-dev",
+  "card": "references/tools/forever-components.md",
+  "source": "https://forevercomponents.com/connect/",
+  "verifiedAt": "2026-12-02",
+  "evidence": "DOCUMENTED",
+  "evidenceNote": "Read on 2026-12-02 from the publisher's connect, licence and help pages. The connector was not present in this session, so no tools/list and no call ran. Tool names, quotas and error codes come from the connect page."
+}
