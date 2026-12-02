@@ -19,12 +19,12 @@ Terms in this card. Evidence is REA's name for a tool result with provenance. A 
 ## Connection and auth
 
 - No account and no key. Analysis runs on the local machine.
-- MCP registry name `io.github.morluto/rea`. npm package `rea-agents`. Version read: 6.7.0. Transport: stdio.
-- Setup: run `npx rea-agents setup`. It registers the server and installs the matching skill. It shows the planned changes and asks for approval.
-- Restart the agent after setup. The server start command is `npx rea-agents mcp` or `rea mcp`.
+- MCP registry name `io.github.morluto/rea`. npm package `rea-agents`. Version pinned: 7.0.0. Transport: stdio.
+- Setup: run `npx rea-agents@7.0.0 setup`. It registers the server and installs the matching skill. It shows the planned changes and asks for approval.
+- Restart the agent after setup. The server start command is `npx rea-agents@7.0.0 mcp` or `rea mcp`.
 - The tool prefix depends on the registered server name. The usual prefix is `mcp__rea__`.
 - Every MCP tool has a CLI twin with hyphens: `inspect_web_page` is `rea inspect-web-page`.
-- Needs Node.js 22.19 or later, 24.11 or later, or 26 or later. Website work needs a Chrome-family browser.
+- Needs Node.js 22.23.4 or later on 22, 24.22.1 or later on 24, or 26.12.1 or later. Website work needs a Chrome-family browser.
 - Static JavaScript analysis on Linux needs a procps-compatible `ps`.
 - Run `rea doctor` or setup only when the tools are missing. Do not run them before every task.
 
@@ -142,10 +142,12 @@ Cloning a competitor's site, downloading its assets or reading content behind a 
 
 ## Evidence
 
-DOCUMENTED on 2026-11-23. The card comes from a read of a repository checkout, not from a running server.
+VERIFIED on 2026-12-02 for the calls below, on version 7.0.0. Linux, Node.js 22.23.5, installed with `npm install --ignore-scripts`. The target was this kit's own example page, `brands/example-harbor-lantern/sample.html`, served on the local machine to a headless Chromium with a debugging port.
 
-- DOCUMENTED: tool names and behavior (from the docs), the setup and start commands, the runtime requirements, the license and the disclaimer.
-- UNTESTED: every tool call, setup, the browser attach, script export, screenshot diff and the DAM builder with a live site.
-- Not read: the tool input schemas, the full generated tool catalog and several docs pages.
+- VERIFIED: `rea --version` printed 7.0.0.
+- VERIFIED: `list-browser-targets` listed the page. `inspect-web-page` returned 94 DOM nodes, 76 accessibility nodes with their roles, 6 resources and no scripts, with confidence `observed` and an Evidence ID. `capture-web-screenshot` returned a 1280 x 700 PNG whose SHA-256 matched its bytes.
+- VERIFIED: `rea mcp` over stdio answered `initialize`, `tools/list` and one `tools/call` of `list_browser_targets`, which listed the page. The MCP tools have the same names as the CLI commands, with underscores.
+- DOCUMENTED: setup, MCP prompts, the license and the disclaimer.
+- UNTESTED: `npx rea-agents setup`, bundle analysis, script export, listener inspection, execution observation, the pixel diff and the DAM builder with a live site.
 - Ownership note: the license names a third-party copyright holder. The owner's checkout is a fork. REA is not owner-written code.
 - Sources read: the REA README, `LICENSE`, `DISCLAIMER.md`, `server.json`, and docs on browser observation, web runtime, script export, route inventory and MCP prompts.

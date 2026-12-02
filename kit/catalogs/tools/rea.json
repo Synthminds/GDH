@@ -5,7 +5,7 @@
   "kind": "mcp-stdio",
   "capabilities": ["reverse-engineer", "capture"],
   "disciplines": ["reference", "website", "app", "dashboard", "ui-motion", "moodboard", "critique"],
-  "install": "npx rea-agents setup (registers the MCP server and installs the matching skill; it shows the planned changes and asks for approval; restart the agent after). Server start command: npx rea-agents mcp",
+  "install": "npx rea-agents@7.0.0 setup (registers the MCP server and installs the matching skill; it shows the planned changes and asks for approval; restart the agent after). Server start command: npx rea-agents@7.0.0 mcp. Needs Node.js 22.23.4 or later on 22, 24.22.1 or later on 24, or 26.12.1 or later.",
   "auth": "none",
   "spendsCredits": false,
   "exposes": false,
@@ -15,7 +15,7 @@
   "fallback": "none",
   "card": "references/tools/rea.md",
   "source": "https://www.npmjs.com/package/rea-agents",
-  "verifiedAt": "2026-11-23",
-  "evidence": "DOCUMENTED",
-  "evidenceNote": "Read from a repository checkout: README, license, disclaimer, server manifest and part of the docs. The server was not connected and the CLI was not installed. Tool input schemas were not loaded and the full tool catalog was not read. The DAM token builder that uses REA failed its own accuracy gate."
+  "verifiedAt": "2026-12-02",
+  "evidence": "VERIFIED",
+  "evidenceNote": "Version 7.0.0 ran on 2026-12-02 on Linux with Node 22.23.5, installed with npm --ignore-scripts. The CLI printed 7.0.0. list-browser-targets, inspect-web-page and capture-web-screenshot ran against the example pack's sample.html, served locally to a headless Chromium with a debugging port. The MCP server answered initialize, tools/list and one tools/call of list_browser_targets over stdio. setup, bundle analysis, script export, listener inspection, execution observation and the pixel diff were not run. The DAM token builder that uses REA failed its own accuracy gate."
 }

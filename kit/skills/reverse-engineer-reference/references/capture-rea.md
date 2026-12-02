@@ -2,7 +2,7 @@
 
 Read this file for the tool route. Use it when a `reverse-engineer` tool is connected and the question is "how is it built". The example tool is REA. Its card is [rea](../../../references/tools/rea.md): read the card for tool names, setup and the call order. Read the live tool list for what exists in this session.
 
-Evidence: the card is DOCUMENTED from a repository read. No call was exercised when this kit was built. Treat every step here as UNTESTED until you run it.
+Evidence: page listing, page inspection and the viewport screenshot are VERIFIED on version 7.0.0 (2026-12-02); the card names what ran. Bundle analysis, listener inspection, execution observation and the pixel diff are UNTESTED until you run them.
 
 ## What this route adds
 
