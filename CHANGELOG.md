@@ -2,6 +2,11 @@
 
 Format: one section for each release, newest first. A catalog-only change is a patch. A new skill or a new capability word is a minor change. A change to the kernel or to the registry schema is a major change.
 
+## 1.0.1 (2026-12-02)
+
+Changed:
+- REA tool entry pinned to `rea-agents@7.0.0` and raised to VERIFIED for the calls that ran: page listing, page inspection, a viewport screenshot and one MCP call, against the example page. The card lists what was not run.
+
 ## 1.0.0 (2026-11-27)
 
 Major: the kernel gains rule 17, so this release is a major change under the format rule above.

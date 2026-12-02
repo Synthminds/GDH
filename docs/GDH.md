@@ -291,7 +291,7 @@ What the numbers are:
 | Moments text | 2,816 characters | 3,500 |
 | Skill reference files | 171, plus 6 protocols | 400 lines each |
 | Tool entries and cards | 32 and 32 | none |
-| Tool evidence | 2 VERIFIED (`headless-browser`, `21st-dev`), 30 DOCUMENTED, 0 UNTESTED | none |
+| Tool evidence | 3 VERIFIED (`headless-browser`, `21st-dev`, `rea`), 29 DOCUMENTED, 0 UNTESTED | none |
 | Capability words | 30, each with one tool or more; `capture` has a VERIFIED tool | none |
 | Asset sources | 174; license page read for 108, not read for 66 | none |
 | Triggering eval cases | 17: four for `align`, three for `ask-gdh`, two for each other model-invoked skill, and two negative | none |
@@ -321,7 +321,7 @@ Not verified in this build:
 - No eval runner. The triggering cases are validated for form only. No model has run them.
 - No spend call on any tool. No image, vector, video, audio, 3D or component retrieval was generated.
 - Python 3.9 was not run. The scripts were tested on Python 3.13 only.
-- The owner's asset library (DAM) and the reverse-engineering server (REA) are DOCUMENTED from their repository documents, not exercised.
+- The owner's asset library (DAM) is DOCUMENTED from its repository documents, not exercised. The reverse-engineering server (REA) 7.0.0 was exercised on 2026-12-02 for page listing, page inspection, a screenshot and an MCP call; its card names what was not run.
 - No screen reader, no real device and no keyboard pass on any page. Captures show layout and color only.
 - The example pack's IBM Plex faces were checked as loaded in one headless Chrome render on 2026-11-23. No other browser was tried.
 
@@ -334,7 +334,7 @@ This list is the honest state of the harness. It comes from the research review 
 **Blocker before the first push.** Earlier commits on this unpushed branch hold a `.gitignore` that named the owner's private brand folders. The working tree no longer names them: the ignore file is now a `brands/*` allowlist, and `check` reports a tracked ignore file that names a private folder. The history still does. Before the first push, squash the branch or rewrite `.gitignore` out of every commit, then confirm with a search of the full history that no private folder name remains. The build agents run no git, so this step is the owner's.
 
 1. **Exercise the tools.** No tool was called with a spend call and no design was built. Run one small, owner-approved job for each key connector: an image and a vector, a local video render, a component retrieval, a model. Record time, output format, link lifetime and quality. Until then the video, mood-board and vector routing rules are proposals.
-2. **Connect the owner's asset library and the reverse-engineering server.** Both cards were written from repository documents. Start both servers, read the live tool lists, and confirm what an agent sees in owner mode.
+2. **Connect the owner's asset library.** Its card was written from repository documents. Start the server, read the live tool list, and confirm what an agent sees in owner mode. REA was exercised on 2026-12-02; its untested tools are listed on its card.
 3. **Read the primary sources for every gate number.** WCAG 2.2, the Core Web Vitals pages, the Apple and Material guidelines. The contrast floor is labelled DOCUMENTED and other values are defaults until someone reads them.
 4. **Avatar video.** The owner named a presenter-video tool. Only the HTML video product of that vendor was researched. Find out whether an avatar connector exists for the account, and write its card.
 5. **A test for "unique" and "high-level".** A first regression guard exists: the quality corpus in `evals/cases/quality/` (10 pages, 4 boards, one reviewer). It is small and labelled by one person. Grow it, add a second labeller, and add rules for the second-wave templates that score 0 today (cream and terracotta, tinted near-black with one orange accent, bento grids). Fix the known misses: invented figures without a currency or plus sign, glass on four surfaces, invented testimonial names, plain stat rows, and emoji inside chat messages. The pastel radius miss was fixed on 2026-11-23. Read the full tell catalog and the severity bands of the critique rubric that the tell list draws on.
