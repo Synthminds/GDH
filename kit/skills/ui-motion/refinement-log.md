@@ -9,3 +9,4 @@ Format: `YYYY-MM-DD | observation | change | files`
 2026-11-23 | review: skill shape drift | H1 equals the name; Before you start uses bullets; kernel precedence wording | SKILL.md
 2026-11-23 | The token-mapping examples copied private brand token values | Replaced the three examples with invented round values | references/tokens-and-roles.md
 2026-11-23 | review: lead-ins drifted; long description sentences | one tool-pick and Defaults lead-in; short description sentences | SKILL.md
+2026-12-22 | outside sources were listed before the owner's library | the library comes first, connected or not | SKILL.md

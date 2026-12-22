@@ -37,7 +37,7 @@ Terms. A metric is one defined number. A tile is a single-value display with its
 10. ASK: show a gray-box layout with real numbers. "Keep, change or remove, for each block?" Build nothing in high fidelity before the answer.
 11. Design filters, drill-down and the data-time stamp. Read [references/filters-and-states.md](references/filters-and-states.md).
 12. Design every state: loading, no data, stale, partial, error, no permission, filtered to nothing.
-13. Choose the build route. Read [references/build-routes.md](references/build-routes.md).
+13. Search `find-assets` tier 2 for components before any outside tool, connected or not. Choose the build route. Read [references/build-routes.md](references/build-routes.md).
 14. GATE: a metered connector query, a paid component or a hosted build is a spend call. Quote, show, get a yes, call once.
 15. Build with tokens and real data at production size. Render the edge cases.
 16. Run the glance test and one real user task. Review each size and theme. Measure performance with production data.
@@ -54,7 +54,7 @@ Capabilities, in preference order: `dataviz`, `design-system`, `ui-components`, 
 | Need | Capability | Example cards |
 | --- | --- | --- |
 | A live, sourced data page | `dataviz` | [claude-data](../../references/tools/claude-data.md) |
-| A coded dashboard prototype | `dataviz`, `ui-components` | [v0](../../references/tools/v0.md), [21st-dev](../../references/tools/21st-dev.md) |
+| A coded dashboard prototype | `dataviz`, `ui-components` | [dam](../../references/tools/dam.md), [v0](../../references/tools/v0.md), [21st-dev](../../references/tools/21st-dev.md) |
 | Read or apply the design system | `design-system` | [claude-design-system](../../references/tools/claude-design-system.md), [dam](../../references/tools/dam.md) |
 | A static mockup to react to | `canvas`, through `claude-design` | [claude-design](../../references/tools/claude-design.md) |
 | A second review, offered only | `critique` | [impeccable](../../references/tools/impeccable.md) |

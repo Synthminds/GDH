@@ -50,7 +50,7 @@ Capabilities, in preference order: `motion`, `ui-components`, `capture`. Vocabul
 
 - `motion`: a motion review or audit skill, offered and installed by the user. Example cards: [emil-kowalski-skills](../../references/tools/emil-kowalski-skills.md), [impeccable](../../references/tools/impeccable.md).
 - `motion`: motion presets inside a hosted builder that the user chose. Example cards: [framer](../../references/tools/framer.md), [getlayers](../../references/tools/getlayers.md).
-- `ui-components`: animated component references to study, credit and re-implement. Example card: [21st-dev](../../references/tools/21st-dev.md).
+- `ui-components`: animated component references to study, credit and re-implement. Example cards: [dam](../../references/tools/dam.md) first, [21st-dev](../../references/tools/21st-dev.md).
 - `capture`: page load, input, script evaluation and frame captures for the filmstrip review. With GCH installed, use `gch:browser-lane`.
 - `critique` of motion code: [vercel-web-design-guidelines](../../references/tools/vercel-web-design-guidelines.md).
 

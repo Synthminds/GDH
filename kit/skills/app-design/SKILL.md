@@ -32,7 +32,7 @@ Boundary. Pages that people read or buy from go to `website-design`. A monitorin
 8. Pick the navigation model from the platform and the count of top-level places. See [references/platforms.md](references/platforms.md).
 9. Draw the top flows as gray boxes with real labels. ASK: "Keep, change or remove, for each step?"
 10. Log the answer in `design/decisions.md`. Build nothing in high fidelity before this yes.
-11. Apply platform conventions first. Give the product its character and restyle the component library off its stock theme. See [references/character.md](references/character.md).
+11. Search `find-assets` tier 2 for components first, connected or not. Apply platform conventions. Give the product its character and restyle the component library off its stock theme. See [references/character.md](references/character.md).
 12. Design every state for every screen with the state matrix. See [references/states.md](references/states.md).
 13. Design forms, density and targets. See [references/forms-density-targets.md](references/forms-density-targets.md).
 14. For an AI feature, design latency, uncertainty, correction and provenance. See [references/ai-patterns.md](references/ai-patterns.md).
@@ -54,7 +54,7 @@ Capabilities, in preference order: `design-system`, `ui-components`, `canvas`, `
 | Read or apply the system | `design-system` | [claude-design-system](../../references/tools/claude-design-system.md), [dam](../../references/tools/dam.md) |
 | Flow maps | the `diagram` and `whiteboard` capabilities | [mermaid-chart](../../references/tools/mermaid-chart.md), [tldraw](../../references/tools/tldraw.md), [excalidraw](../../references/tools/excalidraw.md), [claude-whiteboard](../../references/tools/claude-whiteboard.md) |
 | Screens and clickable mockups | `canvas`, through the `claude-design` skill | [claude-design](../../references/tools/claude-design.md) |
-| Component references | `ui-components` | [21st-dev](../../references/tools/21st-dev.md) |
+| Component references | `ui-components` | [dam](../../references/tools/dam.md), [21st-dev](../../references/tools/21st-dev.md) |
 | A coded prototype in a builder the user named | `design-to-code` | [v0](../../references/tools/v0.md) |
 | Editable layers for a designer | `code-to-design` | [figma](../../references/tools/figma.md) |
 | A second review, offered only | `critique` | [impeccable](../../references/tools/impeccable.md) |

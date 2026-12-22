@@ -12,10 +12,11 @@ Search in this order. Stop at the first tier that meets the need. Record the res
 | --- | --- | --- | --- |
 | 1 | The project: the component folder, `DESIGN.md`, the design system bundle | Reuse as it is. Extend through its props | "Reused: name" |
 | 2 | The design system named in `DESIGN.md`, when the project does not yet hold the component | Add the system's own component | "Added from system: name" |
-| 3 | The catalog, by capability `ui-components` | Study it as a reference. Re-implement with project tokens and primitives | Credit: author, URL, what was learned |
-| 4 | Nothing fits | Build a new component | "New: name", with the reason no tier fit |
+| 3 | The owner's design library, through `find-assets` tier 2 | Bring in an open-license item with its notice. Study a reference item only | The item id and its license |
+| 4 | The catalog, by capability `ui-components` | Study it as a reference. Re-implement with project tokens and primitives | Credit: author, URL, what was learned |
+| 5 | Nothing fits | Build a new component | "New: name", with the reason no tier fit |
 
-Example cards for tier 3: [21st-dev](../../../references/tools/21st-dev.md), [getlayers](../../../references/tools/getlayers.md), [dam](../../../references/tools/dam.md). Pick a tool by capability, confirm it is present, and read its card first.
+Example card for tier 3: [dam](../../../references/tools/dam.md). Tier 3 also works when no library tool is connected: follow `find-assets` tier 2. Example cards for tier 4: [21st-dev](../../../references/tools/21st-dev.md), [getlayers](../../../references/tools/getlayers.md). For tier 4, pick a tool by capability, confirm it is present, and read its card first.
 
 Decision rules:
 
@@ -151,7 +152,7 @@ The invented repair shop needs a booking form and a filterable model list. The p
 
 - Tier 1: no components exist.
 - Tier 2: `DESIGN.md` names no library.
-- Tier 3: a catalog search returns several filter bars with previews. Their structure helps: a search field, maker chips, a count of results.
+- Tier 4: a catalog search returns several filter bars with previews. Their structure helps: a search field, maker chips, a count of results.
 - Decision: build both from native elements. Native `input`, `select` and `details` give keyboard behavior at no cost. The catalog items are credited as structure references only.
 - Change from the reference: the chips became a plain list of maker links. Each link has a real address, so a filtered view can be shared.
 - States listed: the list has loading, empty ("No models match. Tell us your model"), long (a maker with forty models) and script-blocked (the full list shows).
@@ -174,7 +175,7 @@ The invented repair shop needs a booking form and a filterable model list. The p
 
 Gates:
 
-- Each component has a recorded sourcing tier and, for tier 3, a credit line.
+- Each component has a recorded sourcing tier and, for tiers 3 and 4, a credit line.
 - No copied marketplace code ships without a read license and a recorded yes.
 - Every row of the state matrix that applies is designed, in every theme.
 - Every input has a programmatic label. An error keeps the input.
