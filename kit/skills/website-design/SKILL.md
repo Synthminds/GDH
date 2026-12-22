@@ -32,7 +32,7 @@ Boundary. It does not choose the direction; `mood-board` does. It does not creat
 7. Plan each section from the shape of its content. Run the swap test. See [references/sections.md](references/sections.md).
 8. Show the page plan and a gray-box wireframe of the first page. ASK: "Keep, change or remove, for each section?"
 9. Log the answer in `design/decisions.md`. Build nothing in high fidelity before this yes.
-10. Source components: the project library first, then the catalog by capability `ui-components`. Re-implement under the reference rule. See [references/components-and-states.md](references/components-and-states.md).
+10. Source components: the project library, the owner's design library, then the catalog by capability `ui-components`. Re-implement under the reference rule. See [references/components-and-states.md](references/components-and-states.md).
 11. GATE: a metered retrieval, a paid generation or a builder run is a spend call. Read the balance, get a quote, show it, get a yes, call once.
 12. Build mobile first, in semantic HTML, with tokens only. Finish one page before you start the rest.
 13. Design every state in the state matrix: control, content, form and page level.
@@ -54,7 +54,7 @@ Capabilities, in preference order: `design-system`, `ui-components`, `templates`
 | Need | Capability | Example cards |
 | --- | --- | --- |
 | Read or apply the system | `design-system` | [claude-design-system](../../references/tools/claude-design-system.md), [dam](../../references/tools/dam.md) |
-| Component and block references | `ui-components`, `templates` | [21st-dev](../../references/tools/21st-dev.md), [getlayers](../../references/tools/getlayers.md) |
+| Component and block references | `ui-components`, `templates` | [dam](../../references/tools/dam.md), [21st-dev](../../references/tools/21st-dev.md), [getlayers](../../references/tools/getlayers.md) |
 | Canvas mockup | the `claude-design` skill | [claude-design](../../references/tools/claude-design.md) |
 | A hosted builder the user named | `design-to-code`, `deploy` | [framer](../../references/tools/framer.md), [v0](../../references/tools/v0.md), [higgsfield](../../references/tools/higgsfield.md) |
 | Rendered review | `capture` | [headless-browser](../../references/tools/headless-browser.md) |

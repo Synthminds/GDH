@@ -64,13 +64,16 @@ The goal is a capability report, not a tool tour.
 5. A tool that is listed but needs sign-in is `needs sign-in`. Tell the user. Do not try to sign in.
 6. A tool that failed to connect is `failed`. That is not the same as absent. Say so.
 7. For each needed capability, name the first tool present, in the order of the discipline's entry in `kit/catalogs/capabilities.json`.
-8. For a needed capability with no tool present, name the `fallback`. When the fallback is `none`, name the manual route: the agent writes the HTML, SVG or Markdown itself.
+8. The owner's design library goes first for each capability that its catalog entry lists. The other tools fill what it does not hold. When no library tool is in the session, run `python3 <skill folder>/../find-assets/scripts/library.py locate` from the project folder. It looks beside the folder you run it from, and it starts nothing.
+9. For a needed capability with no tool present, name the `fallback`. When the fallback is `none`, name the manual route: the agent writes the HTML, SVG or Markdown itself.
 
 Report line:
 
 ```
 Tools: image-gen (present, spends), fonts (present), capture (absent: ask for a screenshot), deploy (present, exposes)
 ```
+
+Add one library line: `Library: <connected | checkout at <path>, not started | none found>`.
 
 Mark `spends` when `spendsCredits` is true. Mark `exposes` when `exposes` is true. These marks feed the "Gates ahead" line of the plan.
 
@@ -100,6 +103,7 @@ Brief: <none | draft | confirmed> ; size <job size> ; covers this request: <yes 
 Decisions: last <date, scope, stage> ; rejected <n> ; open <n>
 Capabilities needed: <list>
 Tools: <capability (state, marks)> ...
+Library: <connected | checkout, not started | none found>
 GCH: <installed | absent>
 Not checked: <what, labelled UNTESTED>
 ```

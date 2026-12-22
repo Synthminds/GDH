@@ -83,7 +83,7 @@ This skill uses no capability itself. It reports which capabilities this session
 - Vocabulary and discipline map: [capabilities.json](../../catalogs/capabilities.json).
 - Tool entries: `kit/catalogs/tools/<id>.json`. Tool cards: `kit/references/tools/<id>.md`.
 - A hosted design system counts as a design system. Example card: [claude-design-system](../../references/tools/claude-design-system.md).
-- A brand library can hold a brand pack. Example card: [dam](../../references/tools/dam.md).
+- The owner's library comes first for assets. Example: [dam](../../references/tools/dam.md).
 - When a tool is absent, name its catalog `fallback` in the plan.
 
 ## Checks
@@ -109,7 +109,7 @@ This skill writes no file. It prints the plan, then starts the first skill as st
 GDH plan: <request in one line>
 Aligned: tier <one | two>, <date>; brief <status line>
 Found: design system <path or none>; last decision <date and scope, or none>
-Tools: <capabilities served>; missing <capability: fallback>
+Tools: <capabilities served>; missing <capability: fallback>; library <state>
 1. <skill> (<model | user>): <what it produces>
 2. <skill> (<model | user>): <what it produces>
 Gates ahead: spend <where or none>; exposure <where or none>

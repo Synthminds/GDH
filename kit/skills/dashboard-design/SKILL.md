@@ -54,7 +54,7 @@ Capabilities, in preference order: `dataviz`, `design-system`, `ui-components`, 
 | Need | Capability | Example cards |
 | --- | --- | --- |
 | A live, sourced data page | `dataviz` | [claude-data](../../references/tools/claude-data.md) |
-| A coded dashboard prototype | `dataviz`, `ui-components` | [v0](../../references/tools/v0.md), [21st-dev](../../references/tools/21st-dev.md) |
+| A coded dashboard prototype | `dataviz`, `ui-components` | [dam](../../references/tools/dam.md), [v0](../../references/tools/v0.md), [21st-dev](../../references/tools/21st-dev.md) |
 | Read or apply the design system | `design-system` | [claude-design-system](../../references/tools/claude-design-system.md), [dam](../../references/tools/dam.md) |
 | A static mockup to react to | `canvas`, through `claude-design` | [claude-design](../../references/tools/claude-design.md) |
 | A second review, offered only | `critique` | [impeccable](../../references/tools/impeccable.md) |

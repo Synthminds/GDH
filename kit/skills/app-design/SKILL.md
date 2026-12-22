@@ -54,7 +54,7 @@ Capabilities, in preference order: `design-system`, `ui-components`, `canvas`, `
 | Read or apply the system | `design-system` | [claude-design-system](../../references/tools/claude-design-system.md), [dam](../../references/tools/dam.md) |
 | Flow maps | the `diagram` and `whiteboard` capabilities | [mermaid-chart](../../references/tools/mermaid-chart.md), [tldraw](../../references/tools/tldraw.md), [excalidraw](../../references/tools/excalidraw.md), [claude-whiteboard](../../references/tools/claude-whiteboard.md) |
 | Screens and clickable mockups | `canvas`, through the `claude-design` skill | [claude-design](../../references/tools/claude-design.md) |
-| Component references | `ui-components` | [21st-dev](../../references/tools/21st-dev.md) |
+| Component references | `ui-components` | [dam](../../references/tools/dam.md), [21st-dev](../../references/tools/21st-dev.md) |
 | A coded prototype in a builder the user named | `design-to-code` | [v0](../../references/tools/v0.md) |
 | Editable layers for a designer | `code-to-design` | [figma](../../references/tools/figma.md) |
 | A second review, offered only | `critique` | [impeccable](../../references/tools/impeccable.md) |
