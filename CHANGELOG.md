@@ -7,11 +7,11 @@ Format: one section for each release, newest first. A catalog-only change is a p
 Changed:
 - The owner's design library is the default source for assets. `find-assets` searches it for every need that the project does not answer, before any outside source. It was searched only when a connector was already loaded, so most sessions skipped it.
 - The `ask-gdh` pre-flight reports the state of the library in each plan and puts it first for the capabilities that its catalog entry lists.
-- `website-design`, `app-design` and `dashboard-design` name the library before outside component catalogs.
+- `website-design`, `app-design`, `dashboard-design`, `ui-motion` and `mood-board` name the library before outside sources, connected or not.
 - DAM tool entry and card raised to VERIFIED for the calls that ran in public mode. The card covers the tenth tool, `describe_collection`, and the layer, discipline, stage and origin filters. It no longer offers a read of the collection folder as a fallback, because that skips the access rules.
 
 Added:
-- `library.py` in `find-assets`: finds a local checkout of the library and makes one read-only call through its own server, with no connector and no restart. It never starts a folder that it found by name alone.
+- `library.py` in `find-assets`: finds a local checkout of the library and makes one read-only call through its own server, with no connector and no restart. It never starts a folder that it found by name alone: the caller must name the path.
 
 ## 1.0.2 (2026-12-02)
 

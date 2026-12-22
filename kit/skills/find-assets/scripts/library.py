@@ -5,8 +5,10 @@ Subcommands:
   locate [--library DIR]
           Find a local checkout of the library. Looks at --library, then the
           GDH_LIBRARY environment variable, then folders named DAM or dam beside
-          the project and beside its parent. Starts nothing.
-  call <tool> ['<json arguments>'] --library DIR [--owner] [-o FILE]
+          the current folder and beside each folder above it. Starts nothing.
+  call <tool> [name=value ...] --library DIR [--owner] [-o FILE]
+          name=value sends text and name:=value sends JSON, so limit:=5 is a
+          number. One JSON object works too, and - reads that object from stdin.
           Start the checkout's own read-only server, make one tool call and stop
           the server. DIR may come from GDH_LIBRARY. A folder that locate found by
           name is never started until you name it, because starting it runs its code.
@@ -27,14 +29,16 @@ import queue
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
+import time
 
 VERSION = "0.1.0"
 ENV = "GDH_LIBRARY"
 NAMES = ("DAM", "dam")
 SERVER = os.path.join("scripts", "mcp", "server.ts")
 PROTOCOL = "2025-06-18"
-# Default: seconds to wait for one answer. A cold start takes a few seconds.
+# Default: seconds for the whole call. A cold start takes a few seconds.
 TIMEOUT = 60
 
 
@@ -51,16 +55,22 @@ def is_ready(path):
 
 
 def locate(named=None, start=None, environ=None):
-    """Return a list of {path, foundBy, ready}. A named folder ends the search."""
+    """Return a list of {path, foundBy, ready}. A valid named folder ends the search."""
     environ = os.environ if environ is None else environ
     for path, how in ((named, "--library"), (environ.get(ENV), ENV)):
         if path:
             path = os.path.realpath(os.path.expanduser(path))
-            return [{"path": path, "foundBy": how, "ready": is_ready(path)}] if is_checkout(path) else []
+            if is_checkout(path):
+                return [{"path": path, "foundBy": how, "ready": is_ready(path)}]
+            print("library.py: %s names a folder that is not a library checkout: %s" % (how, path), file=sys.stderr)
+            if how == "--library":
+                return []
     start = os.path.realpath(start or os.getcwd())
-    parent = os.path.dirname(start)
+    above = [os.path.dirname(start)]
+    while os.path.dirname(above[-1]) != above[-1]:
+        above.append(os.path.dirname(above[-1]))
     found, seen = [], set()
-    for base in (parent, os.path.dirname(parent)):
+    for base in above:
         for name in NAMES:
             path = os.path.realpath(os.path.join(base, name))
             if path not in seen and path != start and is_checkout(path):
@@ -80,8 +90,14 @@ def command(path, owner=False):
 
 def call(argv, cwd, tool, arguments, timeout=TIMEOUT):
     """Start the server, make one tool call, stop the server. Return the result object."""
-    proc = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+    deadline = time.monotonic() + timeout
+    log = tempfile.TemporaryFile()
+    try:
+        proc = subprocess.Popen(argv, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=log, text=True, encoding="utf-8", errors="replace")
+    except OSError:
+        log.close()
+        raise
     lines = queue.Queue()
 
     def read():
@@ -92,21 +108,31 @@ def call(argv, cwd, tool, arguments, timeout=TIMEOUT):
     reader = threading.Thread(target=read, daemon=True)
     reader.start()
 
+    def stopped():
+        try:
+            proc.wait(1)
+        except subprocess.TimeoutExpired:
+            pass
+        log.seek(0)
+        said = [line for line in log.read().decode("utf-8", "replace").splitlines() if line.strip()]
+        return SetupError("the library server stopped before it answered" +
+                          ("; its log ends: " + " | ".join(said[-3:])[-400:] if said else ""))
+
     def send(message):
         try:
             proc.stdin.write(json.dumps(dict(message, jsonrpc="2.0")) + "\n")
             proc.stdin.flush()
         except OSError:
-            raise SetupError("the library server stopped before it answered")
+            raise stopped()
 
     def answer(ident):
         while True:
             try:
-                line = lines.get(timeout=timeout)
+                line = lines.get(timeout=max(0, deadline - time.monotonic()))
             except queue.Empty:
                 raise SetupError("no answer from the library server in %d seconds" % timeout)
             if line is None:
-                raise SetupError("the library server stopped before it answered")
+                raise stopped()
             try:
                 message = json.loads(line)
             except ValueError:
@@ -137,8 +163,11 @@ def call(argv, cwd, tool, arguments, timeout=TIMEOUT):
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait()
-        reader.join(5)
-        proc.stdout.close()
+        reader.join(1)
+        # A child of the server can still hold the pipe. Closing it would then wait for that child.
+        if not reader.is_alive():
+            proc.stdout.close()
+        log.close()
 
 
 def save(result, path):
@@ -162,6 +191,29 @@ def save(result, path):
     return len(data)
 
 
+def parse_arguments(words):
+    """Turn name=value and name:=value words, one JSON object, or - (stdin) into a dict."""
+    if words == ["-"]:
+        words = [sys.stdin.read()]
+    if len(words) == 1 and words[0].lstrip().startswith("{"):
+        try:
+            return json.loads(words[0])
+        except ValueError as error:
+            raise SetupError("the arguments are not JSON: %s; name=value needs no quotes" % error)
+    out = {}
+    for word in words:
+        name, sign, value = word.partition("=")
+        if not sign or not name.rstrip(":"):
+            raise SetupError("write each argument as name=value, not %r" % word)
+        if name.endswith(":"):
+            try:
+                value = json.loads(value)
+            except ValueError:
+                raise SetupError("%s takes a JSON value, not %r" % (name + "=", value))
+        out[name.rstrip(":")] = value
+    return out
+
+
 def cmd_locate(args):
     found = locate(args.library)
     if args.json:
@@ -169,23 +221,19 @@ def cmd_locate(args):
     elif not found:
         print("library: none found")
     for item in [] if args.json else found:
-        print("library: %s (found by %s, %s)" % (item["path"], item["foundBy"],
-                                                 "ready" if item["ready"] else "needs `npm ci` once"))
+        print("library: %s (found by %s, %s%s)" % (
+            item["path"], item["foundBy"], "ready" if item["ready"] else "needs `npm ci` once",
+            "; ask before the first call" if item["foundBy"] == "folder name" else ""))
     return 0 if found else 1
 
 
 def cmd_call(args):
-    try:
-        arguments = json.loads(args.arguments)
-    except ValueError as error:
-        raise SetupError("the arguments are not JSON: %s" % error)
-    if not isinstance(arguments, dict):
-        raise SetupError("the arguments must be one JSON object")
+    arguments = parse_arguments(args.arguments)
     if not (args.library or os.environ.get(ENV)):
         raise SetupError("name the checkout with --library or %s; run `locate` to find it" % ENV)
-    found = locate(args.library)
+    found = [item for item in locate(args.library) if item["foundBy"] != "folder name"]
     if not found:
-        raise SetupError("that folder is not a library checkout")
+        raise SetupError("nothing was started")
     path = found[0]["path"]
     result = call(command(path, args.owner), path, args.tool, arguments)
     failed = bool(result.get("isError"))
@@ -209,13 +257,17 @@ def main(argv=None):
     find = sub.add_parser("locate", help="find a local checkout; starts nothing")
     one = sub.add_parser("call", help="make one read-only tool call")
     one.add_argument("tool")
-    one.add_argument("arguments", nargs="?", default="{}")
+    one.add_argument("arguments", nargs="*", metavar="name=value")
     one.add_argument("--owner", action="store_true", help="only when the user owns the library")
     one.add_argument("-o", "--output", help="write the returned file or image here")
     for item in (find, one):
         item.add_argument("--library", metavar="DIR")
         item.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    # Library text holds arrows and symbols. A Windows pipe defaults to a code page that has none.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         return cmd_locate(args) if args.cmd == "locate" else cmd_call(args)
     except (SetupError, OSError) as error:

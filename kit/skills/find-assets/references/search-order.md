@@ -60,12 +60,14 @@ This tier is the default source. Search it for every need that tier 1 does not a
 Reach the library by the first route that works:
 
 1. Connected. The session holds a tool with the library's prefix. Use it.
-2. Local checkout. Run `L locate`. It reads `--library`, then `GDH_LIBRARY`, then looks for a folder with the library's name beside the project. It starts nothing.
+2. Local checkout. Run `L locate`. It reads `--library`, then `GDH_LIBRARY`, then looks for a folder with the library's name beside the project and the folders above it. It starts nothing. For a checkout elsewhere, the user sets `GDH_LIBRARY` to its path once.
 3. None. Write "library: none found" in the report and go to tier 3. Offer to connect it once in a session. Never block on it.
 
 ASK: a checkout that `L locate` found by folder name needs one yes before the first call, because a call runs code from that folder. Its path in `GDH_LIBRARY` or in the user's own words is that yes.
 
-`L call <tool> '<json arguments>' --library <path>` makes one read-only call through the checkout's own server. Add `-o <file>` to save the file or the cover image. Never read the checkout's collection folder in its place: that skips the library's access rules. When `L` says that packages are missing, ask the user to install them there.
+`L call <tool> name=value --library <path>` makes one read-only call through the checkout's own server. Example: `L call search_assets query=button limit:=5 --library <path>`. `:=` sends a number. Add `-o <file>` to save the file or the cover image. Never read the checkout's collection folder in its place: that skips the library's access rules. When `L` says that packages are missing, ask the user to install them there.
+
+ASK once: "Do you own this library?" On yes, add `--owner` to each `L call`. Without it, the library hides its reference items, the owner's design rules and some originals. Then report "public items only", never "the library has none".
 
 Then search:
 

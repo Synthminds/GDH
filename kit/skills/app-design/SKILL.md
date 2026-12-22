@@ -32,7 +32,7 @@ Boundary. Pages that people read or buy from go to `website-design`. A monitorin
 8. Pick the navigation model from the platform and the count of top-level places. See [references/platforms.md](references/platforms.md).
 9. Draw the top flows as gray boxes with real labels. ASK: "Keep, change or remove, for each step?"
 10. Log the answer in `design/decisions.md`. Build nothing in high fidelity before this yes.
-11. Apply platform conventions first. Give the product its character and restyle the component library off its stock theme. See [references/character.md](references/character.md).
+11. Search `find-assets` tier 2 for components first, connected or not. Apply platform conventions. Give the product its character and restyle the component library off its stock theme. See [references/character.md](references/character.md).
 12. Design every state for every screen with the state matrix. See [references/states.md](references/states.md).
 13. Design forms, density and targets. See [references/forms-density-targets.md](references/forms-density-targets.md).
 14. For an AI feature, design latency, uncertainty, correction and provenance. See [references/ai-patterns.md](references/ai-patterns.md).

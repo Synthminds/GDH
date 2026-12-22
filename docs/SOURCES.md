@@ -73,7 +73,7 @@ Each tool card in `kit/references/tools/` names its own source page and says wha
 | Components and code | 21st.dev, v0, Framer, Figma, Vercel, Shopify | Free calls for one of them; schemas and guides for the rest |
 | Design apps | Adobe, Canva, Gamma | Schemas and guides read |
 | Boards and diagrams | tldraw, Excalidraw, Mermaid Chart, Felt | Guides read |
-| The owner's asset library and reverse-engineering server | DAM, REA | Repository documents read; servers not connected |
+| The owner's asset library and reverse-engineering server | DAM, REA | Repository documents read. DAM ran in public mode on 2026-12-22; REA was exercised on 2026-12-02 |
 | Claude artifact types and design sync | Design, Design System, Slides, Data, Whiteboard, DesignSync | Rule files read; nothing created |
 
 ## Asset sources

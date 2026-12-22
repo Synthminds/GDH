@@ -1,6 +1,6 @@
 ---
 name: find-assets
-description: Finds outside assets and clears them for use, including components, icons, fonts, illustrations, photos, video, 3D and motion files. Also covers chart libraries and color or type tools. Searches in a fixed order, from the project and brand pack to connected libraries, the asset catalog and the web. Runs the license decision before anything enters the project. Fetches without hotlinking and records provenance in design/assets/manifest.json. Use when a design needs a file or a library the project does not hold. Also use for a license or attribution question, an asset of unknown origin, or a manifest check before handoff.
+description: Finds outside assets and clears them for use, including components, icons, fonts, illustrations, photos, video, 3D and motion files. Also covers chart libraries and color or type tools. Searches in a fixed order, from the project and the owner's library to connected libraries, the asset catalog and the web. Runs the license decision before anything enters the project. Fetches without hotlinking and records provenance in design/assets/manifest.json. Use when a design needs a file or a library the project does not hold. Also use for a license or attribution question, an asset of unknown origin, or a manifest check before handoff.
 ---
 
 # find-assets
@@ -25,7 +25,7 @@ A **reference** is studied and never enters the product. A **ship asset** is a f
 1. Write the need in the five-line form in [references/search-order.md](references/search-order.md). Name the use profile: client product, internal, resale kit, builder tool, public repository.
 2. Classify the pull: code dependency, copied source, media asset or reference. A reference stops here: record its URL and its lesson.
 3. Tier 1. Search the project and the brand pack. An owned asset wins. An installed library beats a second one of its kind.
-4. Tier 2. Always search the owner's design library before any outside source. Not connected: use `L locate`, then `L call`. None found: say so and go on.
+4. Tier 2. Always search the owner's design library before outside sources. Not connected: follow the reference's local route. None found: say so.
 5. Tier 3. Search connected libraries by capability: `ui-components`, `templates`, `fonts`, `logo-search`. Make free metadata calls first.
 6. Tier 4. Search the catalog: `A search <catalog> --group <group> --query "<need>" --commercial`. Read the group file named in References.
 7. Tier 5. Search the web only when tiers 1 to 4 give no fit. Vet each unknown source with [references/vet-a-source.md](references/vet-a-source.md).

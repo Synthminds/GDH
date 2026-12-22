@@ -63,6 +63,7 @@ The outcomes below are illustrative. They show the reasoning, not verified facts
 Need: a pricing section for a B2B data tool. Brand words: exact, calm, plain. Ships in a client product. The project uses React and has tokens.
 
 - Tier 1: no pricing component. A headless primitives package is installed.
+- Tier 2: the owner's design library has no pricing section that fits. The search words and the result go in the report.
 - Tier 3: a marketplace search returns several pricing tables with previews. Their structure is useful: three plans, one highlighted, a feature matrix under the fold.
 - Rejected: an animated border effect from an effects library. It conflicts with "calm", and its license adds a resale clause the project does not need to carry.
 - Chosen: build the section from the installed primitives and project tokens. Use the marketplace previews as a reference for structure only, with a credit in the direction notes.

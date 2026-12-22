@@ -291,7 +291,7 @@ What the numbers are:
 | Moments text | 2,816 characters | 3,500 |
 | Skill reference files | 171, plus 6 protocols | 400 lines each |
 | Tool entries and cards | 32 and 32 | none |
-| Tool evidence | 3 VERIFIED (`headless-browser`, `21st-dev`, `rea`), 29 DOCUMENTED, 0 UNTESTED | none |
+| Tool evidence | 4 VERIFIED (`headless-browser`, `21st-dev`, `rea`, `dam`), 31 DOCUMENTED, 0 UNTESTED | none |
 | Capability words | 30, each with one tool or more; `capture` has a VERIFIED tool | none |
 | Asset sources | 174; license page read for 108, not read for 66 | none |
 | Triggering eval cases | 17: four for `align`, three for `ask-gdh`, two for each other model-invoked skill, and two negative | none |
@@ -321,7 +321,7 @@ Not verified in this build:
 - No eval runner. The triggering cases are validated for form only. No model has run them.
 - No spend call on any tool. No image, vector, video, audio, 3D or component retrieval was generated.
 - Python 3.9 was not run. The scripts were tested on Python 3.13 only.
-- The owner's asset library (DAM) is DOCUMENTED from its repository documents, not exercised. The reverse-engineering server (REA) 7.0.0 was exercised on 2026-12-02 for page listing, page inspection, a screenshot and an MCP call; its card names what was not run.
+- The owner's asset library (DAM) ran in public mode on 2026-12-22. Owner mode was not exercised. The reverse-engineering server (REA) 7.0.0 was exercised on 2026-12-02 for page listing, page inspection, a screenshot and an MCP call; its card names what was not run.
 - No screen reader, no real device and no keyboard pass on any page. Captures show layout and color only.
 - The example pack's IBM Plex faces were checked as loaded in one headless Chrome render on 2026-11-23. No other browser was tried.
 

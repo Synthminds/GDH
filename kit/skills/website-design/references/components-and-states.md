@@ -16,7 +16,7 @@ Search in this order. Stop at the first tier that meets the need. Record the res
 | 4 | The catalog, by capability `ui-components` | Study it as a reference. Re-implement with project tokens and primitives | Credit: author, URL, what was learned |
 | 5 | Nothing fits | Build a new component | "New: name", with the reason no tier fit |
 
-Example card for tier 3: [dam](../../../references/tools/dam.md). Example cards for tier 4: [21st-dev](../../../references/tools/21st-dev.md), [getlayers](../../../references/tools/getlayers.md). Pick a tool by capability, confirm it is present, and read its card first.
+Example card for tier 3: [dam](../../../references/tools/dam.md). Tier 3 also works when no library tool is connected: follow `find-assets` tier 2. Example cards for tier 4: [21st-dev](../../../references/tools/21st-dev.md), [getlayers](../../../references/tools/getlayers.md). For tier 4, pick a tool by capability, confirm it is present, and read its card first.
 
 Decision rules:
 

@@ -59,7 +59,7 @@ Capabilities, in preference order: `moodboard`, `canvas`, `whiteboard`, `asset-l
 - Board with artifacts available: a design canvas. Example card: [claude-design](../../references/tools/claude-design.md).
 - Board with no artifacts: local HTML from [scripts/moodboard.py](scripts/moodboard.py). With GCH installed, `gch:placket` can hold the board.
 - Shared editable board, only on request: example card [adobe](../../references/tools/adobe.md).
-- Reference sources, never board builders: [getlayers](../../references/tools/getlayers.md), [21st-dev](../../references/tools/21st-dev.md), [dam](../../references/tools/dam.md).
+- Reference sources, never board builders: [dam](../../references/tools/dam.md) first, then [getlayers](../../references/tools/getlayers.md) and [21st-dev](../../references/tools/21st-dev.md).
 - Study of a reference site: `reverse-engineer-reference`, example card [rea](../../references/tools/rea.md).
 - Generated mood images: `generate-media`, example card [higgsfield](../../references/tools/higgsfield.md).
 

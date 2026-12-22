@@ -26,14 +26,16 @@ Terms in this card. An item is one record in the library manifest. Owner mode is
 - Look for `mcp__dam__` tools in the session first. When there are none, use the one-call route below. Do not skip DAM because it is not connected.
 
 One call with no connection, from a checkout on the same machine:
-1. Run `library.py locate`. The script is [library.py](../../skills/find-assets/scripts/library.py). It reads `--library`, then the `GDH_LIBRARY` environment variable, then folders named `DAM` or `dam` beside the project.
-2. Run `library.py call <tool> '<json arguments>' --library <DAM>`. It starts this server, makes one call and stops it. Add `-o <file>` to save a file or a cover.
-3. It needs no restart and no change to `.mcp.json`. The server's access rules still apply.
+1. Run `library.py locate`. The script is [library.py](../../skills/find-assets/scripts/library.py). It reads `--library`, then the `GDH_LIBRARY` environment variable, then folders named `DAM` or `dam` beside the project and the folders above it.
+2. ASK: get one yes before the first call to a checkout that was found by folder name only. The call runs code from that folder.
+3. Run `library.py call <tool> name=value --library <DAM>`. It starts this server, makes one call and stops it. Add `-o <file>` to save a file or a cover.
+4. ASK: add `--owner` only when the user is the library owner. Without it, report "public items only".
+5. It needs no restart and no change to `.mcp.json`. The server's access rules still apply.
 
 Connect for a whole session, from another repository:
 1. Get a DAM checkout on the machine. Run `npm ci` in it once. The checkout pins Node 24.
 2. Add a stdio server named `dam` to the project's `.mcp.json`. Use absolute paths.
-3. Set the command to `<DAM>/node_modules/.bin/tsx`. Set the first argument to `<DAM>/scripts/mcp/server.ts`.
+3. Set the command to `<DAM>/node_modules/.bin/tsx`. Set the first argument to `<DAM>/scripts/mcp/server.ts`. On Windows that file does not start as a command: set the command to `node` and the arguments to `--import`, a `file:///` URL of `<DAM>/node_modules/tsx/dist/loader.mjs`, and the server path. UNTESTED on Windows.
 4. ASK: add the argument `--owner` only when the user is the library owner.
 5. Restart the host so that it loads the server.
 
@@ -119,8 +121,8 @@ Kinds for `search_assets`: `design-system`, `react`, `html-component`, `html`, `
 ## Limits and failure modes
 
 1. Search is literal. Every query word must match the title, summary, tags, category, fonts or facet labels. Use few words and try synonyms.
-2. Owner mode changes what an agent sees. Public mode hides principle documents, owner originals and some references.
-3. Some items are never served in any mode (`agentAccess: none`). These are third-party books and saved references.
+2. Owner mode changes what an agent sees. Public mode hides every principle document, every reference item and the owner's own originals. An empty result in public mode does not show that the library has none.
+3. Some items are never served in any mode (`agentAccess: none`). Photos are one example.
 4. A hidden item and an unknown id both return `NOT_FOUND`. Do not treat that as proof that the item is absent.
 5. Error texts open with a stable code: `INVALID`, `NOT_FOUND`, `NOT_AVAILABLE`, `STORAGE_ONLY`, `TOO_LARGE`, `INTERNAL`.
 6. Text files stop at 512 KiB. Covers stop at 1 MiB. A React standalone `html` bundle can exceed the limit.

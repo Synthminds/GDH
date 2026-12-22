@@ -19,7 +19,7 @@ ASK: confirm the route when it is not obvious. Record the reason.
 
 1. Use the project's stack and its existing chart library. A new library goes through `find-assets` for its license.
 2. Load the host chart skill when present; it governs chart mechanics.
-3. Build components from the design system; tiles, tables and filters from the project's component library first. Component references from `ui-components` tools (for example [21st-dev](../../../references/tools/21st-dev.md)) are for structure and technique; re-implement, do not copy.
+3. Build components from the design system; tiles, tables and filters from the project's component library first, then the owner's design library through `find-assets` tier 2. Component references from `ui-components` tools (for example [21st-dev](../../../references/tools/21st-dev.md)) are for structure and technique; re-implement, do not copy.
 4. Wire tokens for every color, size, space, radius and duration. Data colors from `data-*` tokens.
 5. Put filter state in the URL. Format numbers and dates by locale. Parse date-only strings as UTC.
 6. Build every state from `filters-and-states.md` as a component state, with a story or fixture for each.

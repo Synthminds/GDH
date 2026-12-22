@@ -34,7 +34,7 @@ Rules for the gathering:
 | --- | --- | --- |
 | A file the user gives | Save it under `design/directions/<n>-<name>/refs/` | None inside the project. Upload to a connector needs a yes. |
 | A public page | Capture it with a tool of the `capture` or `reverse-engineer` capability, or ask the user for a screenshot | Viewing is read-only. Do not log in. Do not bypass a block. |
-| A library the session holds | Search by capability `asset-library`. Save the preview and its page address | A preview is a reference. Pulling the source can use a quota; read the tool card. |
+| The owner's design library, connected or not | Search it before outside sources, through `find-assets` tier 2. Save the preview and its page address | A preview is a reference. Pulling the source can use a quota; read the tool card. |
 | A real object | Ask the user for a photo | None |
 | A generated image | Hand it to `generate-media` by the `ask-gdh` step 9 route: read `SKILL.md` in the sibling `generate-media` skill folder and follow it, or print `/gdh:generate-media` | Spend gate: balance, quote, yes, one call. |
 
