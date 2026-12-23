@@ -208,13 +208,15 @@ class StopGateHookTests(unittest.TestCase):
         self.assert_passes(self.run_hook())
 
     def test_echoed_names_are_capped_cleaned_and_truncated(self):
-        self.edit("src/bad\x1b[31mname.html")
+        # Windows allows no control character in a file name, so it gets an invisible one that it does allow.
+        hidden = "\u200b" if os.name == "nt" else "\x1b"
+        self.edit("src/bad%s[31mname.html" % hidden)
         self.edit("src/" + "n" * 200 + ".html")
         for number in range(5):
             self.edit("src/page%d.html" % number, age=60)
         reason = self.assert_blocks(self.run_hook())
         self.assertIn("and 2 more", reason)
-        self.assertNotIn("\x1b", reason)
+        self.assertNotIn(hidden, reason)
         self.assertIn("src/bad[31mname.html", reason)
         self.assertTrue(all(char.isprintable() for char in reason))
         self.assertIn("src/" + "n" * 113 + "...", reason)

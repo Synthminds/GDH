@@ -320,7 +320,7 @@ Not verified in this build:
 - No live plugin install on any host. `claude plugin validate` was not run. The Codex manifest shape and its hook support are UNTESTED; the hook command reads a Claude variable.
 - No eval runner. The triggering cases are validated for form only. No model has run them.
 - No spend call on any tool. No image, vector, video, audio, 3D or component retrieval was generated.
-- Python 3.9 was not run. The scripts were tested on Python 3.13 only.
+- Python 3.10 to 3.12 were not run. Every pull request runs the rules and the unit tests on Linux with Python 3.9 and 3.13 and on Windows with Python 3.13 (`.github/workflows/checks.yml`). macOS is not run.
 - The owner's asset library (DAM) ran in public mode on 2026-12-22. Owner mode was not exercised. The reverse-engineering server (REA) 7.0.0 was exercised on 2026-12-02 for page listing, page inspection, a screenshot and an MCP call; its card names what was not run.
 - No screen reader, no real device and no keyboard pass on any page. Captures show layout and color only.
 - The example pack's IBM Plex faces were checked as loaded in one headless Chrome render on 2026-11-23. No other browser was tried.
@@ -359,7 +359,7 @@ Added by the build:
 
 22. **Second review of eleven skills.** `dashboard-design`, `data-viz`, `network-graph`, `infographic`, `ui-motion`, `motion-video`, `three-d`, `generate-media`, `claude-design`, `handoff-to-code` and `add-design-tool` were rewritten to full depth in the second pass, each by one author. Their command syntax (3D, video and motion tools) was written from memory and is labelled UNTESTED. Review each against its research, and run each command's help before relying on it.
 23. **An eval runner.** The cases are validated for form only. No run has shown that a skill starts on its prompts.
-24. **Python 3.9.** The scripts were run on one newer version only.
+24. **Python 3.9.** Closed on 2026-12-23: the rules and the unit tests run on it for each pull request.
 25. **Brief check script.** A script that validates `design/brief.md` would make the brief gate machine-checkable.
 26. **Publish and sync of a design system.** The two protocols are DOCUMENTED and were never run against a live account.
 27. **License.** The repository is `UNLICENSED`. The owner chooses a license before others may reuse it.

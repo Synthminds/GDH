@@ -1,2 +1,4 @@
 # Text files keep LF on every system. The generated files must match the build output byte for byte.
 * text=auto eol=lf
+# Font files and their licenses keep the bytes that the publisher shipped.
+brands/*/fonts/** -text

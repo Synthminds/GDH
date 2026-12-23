@@ -22,7 +22,7 @@ Run each command from the repository root. Each needs Python 3.9 or later and no
 | `python3 scripts/gdh.py new-tool <id> ...` | Scaffolds a tool entry and a card. |
 | `python3 scripts/gdh.py new-skill <name> ...` | Scaffolds a skill, registers it and rebuilds. |
 
-Before you say a change is done: run `build`, then `check`, then the tests. All three must pass.
+Before you say a change is done: run `build`, then `check`, then the tests. All three must pass. GitHub runs `check` and the tests again on each pull request, on Linux and Windows. The lock on the main branch names those jobs, so a renamed job needs a new lock.
 
 ## Rules
 
