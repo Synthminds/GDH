@@ -1,0 +1,35 @@
+name: GDH checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    # The main-branch lock requires these names. Change the lock when you change a name.
+    name: Rules and tests (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # AGENTS.md says Python 3.9 or later. setup-python has 3.9 for Ubuntu 24.04, not for every newer image.
+          - { name: Linux Python 3.9, os: ubuntu-24.04, python: '3.9' }
+          - { name: Linux Python 3.13, os: ubuntu-24.04, python: '3.13' }
+          - { name: Windows Python 3.13, os: windows-latest, python: '3.13' }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Every GDH rule
+        run: python scripts/gdh.py check
+      - name: Unit tests
+        run: python -m unittest discover -s tests
